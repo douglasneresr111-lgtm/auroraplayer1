@@ -550,21 +550,6 @@ if ('mediaSession' in navigator) {
   m.setActionHandler('nexttrack', () => next(false)); m.setActionHandler('previoustrack', prev);
 }
 
-// Tema: mantém o seletor HSL do projeto anterior e aplica a cor em toda a interface.
-const hueControl = $('#hue');
-if (hueControl) {
-  hueControl.value = localStorage.getItem('auroraHue') || '195';
-  document.documentElement.style.setProperty('--h', hueControl.value);
-  hueControl.addEventListener('input', e => {
-    document.documentElement.style.setProperty('--h', e.target.value);
-    try { localStorage.setItem('auroraHue', e.target.value); } catch (_) {}
-  });
-}
-$('#hueReset')?.addEventListener('click', () => {
-  if (!hueControl) return;
-  hueControl.value = '195'; document.documentElement.style.setProperty('--h','195');
-  try { localStorage.setItem('auroraHue','195'); } catch (_) {}
-});
 $('#plAll')?.addEventListener('click',()=>show('lib'));
 $('#plFav')?.addEventListener('click',()=>{show('lib');$('#tFav').click();});
 $('#plRecent')?.addEventListener('click',()=>show('lib'));
