@@ -88,6 +88,59 @@ select.in{appearance:none;font-weight:700;letter-spacing:.5px}
 #dlg .pn{padding:16px;width:min(320px,90vw);display:flex;flex-direction:column;gap:10px}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#0a1d44;border:1px solid var(--cy);padding:8px 14px;border-radius:999px;font-size:13px;z-index:9}
 #hue{width:100%;flex:none;background:linear-gradient(90deg,hsl(0 100% 55%),hsl(60 100% 55%),hsl(120 100% 55%),hsl(180 100% 55%),hsl(240 100% 55%),hsl(300 100% 55%),hsl(360 100% 55%))}
+
+/* Aurora reference redesign */
+:root{--panel:linear-gradient(155deg,rgba(12,28,55,.96),rgba(2,8,20,.96));--glow:0 0 8px var(--cy),0 0 22px hsl(var(--h) 100% 55% / .35)}
+body{max-width:560px;background:#020611}
+.bg{filter:saturate(1.18)}
+.scr{padding:0 13px 12px;gap:7px}
+header{padding:10px 0 9px;min-height:58px;border-bottom:1px solid hsl(var(--h) 100% 60% / .22);margin-bottom:4px}
+header h1{font-size:clamp(19px,5vw,24px);letter-spacing:1.4px;text-shadow:0 0 8px var(--cy),0 0 18px var(--cy)}
+.ib,.btn{border:1px solid hsl(var(--h) 100% 65% / .65);background:linear-gradient(180deg,#1b2a42,#060d1b 70%);box-shadow:inset 0 0 10px rgba(65,160,255,.12),0 0 10px hsl(var(--h) 100% 55% / .22)}
+.ib{border-radius:13px;color:var(--cy)}
+.pn,.art,#list li{background:var(--panel);border:1px solid hsl(var(--h) 100% 65% / .65);box-shadow:var(--glow),inset 0 0 18px hsl(var(--h) 100% 55% / .09)}
+.stage{gap:8px;align-items:center;padding:8px 4px 4px}
+.vw{width:22px;min-height:140px}
+.art{border-radius:14px;aspect-ratio:1.05;max-height: min(38vh,290px)}
+.art img{object-fit:cover}
+#title{font-size:clamp(22px,6vw,28px);text-shadow:0 0 12px hsl(var(--h) 100% 55% / .55);margin-top:6px}
+#artist{font-size:16px}
+.sk{margin:8px 0 2px}
+.ctl{margin:12px 0 16px;gap:5px}
+.mb{border-color:var(--cy);box-shadow:var(--glow),inset 0 0 16px hsl(var(--h) 100% 55% / .25)}
+.mb.lg{width:100px;height:100px}
+.mb.sm{width:66px;height:66px}
+.tg{font-size:22px;color:var(--cy);opacity:.75}
+.row{gap:7px}
+.in{background:#050e20;border-color:hsl(var(--h) 80% 55% / .55);border-radius:10px}
+#list{overflow:auto}
+#list li{margin:5px 0;padding:12px;border-radius:12px}
+#list li small{color:var(--cy)}
+.eqm{min-height:280px;padding:12px 8px 6px}
+.trk{height:clamp(155px,27vh,220px);margin-top:36px}
+.kn{padding:7px 0 3px}
+.knob{width:clamp(94px,27vw,124px);height:clamp(94px,27vw,124px)}
+.mt button{border-radius:13px 13px 0 0}
+.pnl{height:115px}
+.set h2{color:var(--cy);font-size:13px}
+.set .pn{padding:14px;background:var(--panel);color:#dceeff}
+#hue{height:12px;margin:10px 0 5px}
+#mini{background:var(--panel);border-color:var(--cy);box-shadow:var(--glow)}
+#tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px 8px calc(8px + env(safe-area-inset-bottom))}
+#tabs button{min-width:0;padding:7px 1px 6px;border-radius:10px;font-size:clamp(9px,2.6vw,11px);white-space:nowrap}
+#tabs button b{font-size:19px;line-height:22px}
+#tabs button.on{box-shadow:var(--glow),inset 0 0 14px hsl(var(--h) 100% 55% / .18)}
+.screen-intro{color:var(--mu);font-size:13px;margin:2px 3px 8px}
+.menu-row{display:flex;align-items:center;gap:12px;padding:14px 12px;border-bottom:1px solid rgba(150,190,255,.16);background:rgba(4,12,27,.65);color:#eaf4ff}
+.menu-row b{color:var(--cy);font-size:22px;width:30px;text-align:center}
+.menu-row span{flex:1}
+.menu-row strong{color:#fff;font-weight:500}
+.hero-about{flex:1;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;position:relative;overflow:hidden}
+.hero-about h2{font-size:clamp(35px,9vw,52px);font-style:italic;line-height:1.05;color:#f4f8ff;text-shadow:0 0 12px var(--cy),0 0 30px var(--cy);margin:12px 0}
+.hero-about .tag{font-size:22px;font-style:italic;color:var(--cy);text-shadow:var(--glow)}
+.hero-about .headphones{font-size:76px;margin:15px}
+@media(max-height:700px){.art{max-height:30vh}.mb.lg{width:82px;height:82px}.mb.sm{width:58px;height:58px}.ctl{margin:7px 0}.eqm{min-height:230px}.trk{height:155px}}
+
 </style>
 </head>
 <body>
@@ -120,6 +173,18 @@ select.in{appearance:none;font-weight:700;letter-spacing:.5px}
   <ul id="list"></ul>
 </section>
 
+
+<section id="s-playlist" class="scr">
+ <header><button class="ib" data-go="player">‹</button><h1>PLAYLIST</h1><button class="ib" data-go="lib">♫</button></header>
+ <div class="screen-intro">Sua coleção musical organizada em um só lugar</div>
+ <div class="pn">
+  <div class="menu-row" id="plAll"><b>♫</b><span>Todas as músicas</span><strong id="plCount">0</strong><strong>›</strong></div>
+  <div class="menu-row" id="plFav"><b>♥</b><span>Favoritos</span><strong id="plFavCount">0</strong><strong>›</strong></div>
+  <div class="menu-row" id="plRecent"><b>◷</b><span>Reproduzidas recentemente</span><strong>›</strong></div>
+  <div class="menu-row" id="plQueue"><b>☷</b><span>Fila de reprodução</span><strong>›</strong></div>
+ </div>
+ <div class="pn" style="padding:12px;margin-top:8px"><b style="color:var(--cy)">TOCANDO AGORA</b><div id="plNow" style="padding:14px 2px">Nenhuma música selecionada</div></div>
+</section>
 <section id="s-eq" class="scr">
   <header><button class="ib" data-go="set">⚙</button><h1>EQUALIZER</h1><button class="ib" id="bReset">↺</button></header>
   <div class="row"><select class="in" id="pre"></select><button class="ib" id="bSave">💾</button><button class="ib" id="bEdit">✏️</button><button class="ib" id="bFs">⛶</button></div>
@@ -136,21 +201,28 @@ select.in{appearance:none;font-weight:700;letter-spacing:.5px}
   <header><h1 class="l">CONFIGURAÇÕES</h1></header>
   <h2>FUNDO E TEMA</h2>
   <div class="pn"><button class="btn" data-bg="aurora">Aurora</button><button class="btn" data-bg="orig">Imagem original</button><button class="btn" id="bBg">🖼 Galeria…</button>
-  <span style="width:100%">Cor do tema</span><input type="range" id="hue" min="0" max="360" step="1" value="195"><button class="btn" id="hueReset">↺ Cor padrão</button></div>
+  </div>
   <h2>BIBLIOTECA</h2>
   <div class="pn"><button class="btn" id="sDir">📁 Escolher pasta</button><button class="btn" id="sRef">🔄 Atualizar pasta</button><button class="btn" id="sClr">🗑 Limpar biblioteca salva</button>
   <span style="width:100%">Escolha uma subpasta de Download ou a pasta Music: o Android bloqueia a pasta Download inteira. Tudo que estiver dentro, inclusive subpastas, é lido.</span></div>
-  <h2>SOBRE</h2>
-  <div class="pn">Aurora Player · equalizador de 5 bandas, Bass Boost e Virtualizer reais, processados no próprio navegador.</div>
+  <h2>APARÊNCIA</h2><div class="pn"><span style="width:100%">Escolha a cor dos detalhes neon</span><input type="range" id="hue" min="0" max="360" step="1" value="195"><button class="btn" id="hueReset">↺ Cor azul original</button></div>
+</section>
+
+<section id="s-about" class="scr">
+ <header><button class="ib" data-go="set">‹</button><h1>SOBRE</h1><span class="ib" style="display:grid;place-items:center">♫</span></header>
+ <div class="pn hero-about"><div class="headphones">🎧</div><h2>AURORA<br>PLAYER</h2><div class="tag">Music On The Go</div><p>Versão 1.0.0</p><p>Seu som. Seu estilo. Sua Aurora.</p></div>
+ <div class="screen-intro" style="text-align:center">Equalizador de 5 bandas · Bass Boost · Virtualizer</div>
 </section>
 </div>
 
 <div id="mini" hidden><span id="mTitle"></span><button id="mPlay">▶</button><button id="mNext">⏭</button></div>
 <nav id="tabs">
   <button data-go="player" class="on"><b>♫</b>Player</button>
-  <button data-go="lib"><b>📁</b>Biblioteca</button>
-  <button data-go="eq"><b>🎚</b>Equalizador</button>
-  <button data-go="set"><b>⚙</b>Configurações</button>
+  <button data-go="lib"><b>♫</b>Biblioteca</button>
+  <button data-go="playlist"><b>☷</b>Playlist</button>
+  <button data-go="eq"><b>▥</b>Equalizador</button>
+  <button data-go="set"><b>⚙</b>Ajustes</button>
+  <button data-go="about"><b>ⓘ</b>Sobre</button>
 </nav>
 <div id="dlg" hidden><div class="pn"><b id="dt"></b><input class="in" id="dn" maxlength="24" placeholder="Nome do preset">
   <div class="row" style="margin:0"><button class="btn on" id="dOk">Salvar</button><button class="btn" id="dDel">Excluir</button><button class="btn" id="dNo">Cancelar</button></div></div></div>
@@ -349,6 +421,7 @@ function mk(key, name, blob, src) {
   return { key, title, artist, blob, src };
 }
 function renderLib() {
+  updatePlaylistSummary();
   const q = $('#q').value.toLowerCase(), fo = $('#tFav').classList.contains('on'), ul = $('#list');
   const list = songs.filter(s => (!fo || favs.has(s.key)) && (s.title + ' ' + s.artist).toLowerCase().includes(q));
   if (!songs.length) { ul.innerHTML = '<div class="empty">Toque em 📁 Pasta e escolha a pasta das suas músicas: o app lê tudo que estiver dentro, inclusive subpastas.<br><br>No Android o Chrome não deixa abrir a pasta Download inteira. Escolha uma subpasta (por exemplo Download/Músicas) ou a pasta Music.<br><br>A pasta fica salva e é relida sozinha ao abrir.</div>'; return; }
@@ -422,7 +495,7 @@ $('#sClr').onclick = async () => {
 /* ---------- reprodução ---------- */
 function play(s, pos = 0, auto = true) {
   if (!s) return;
-  cur = s; if (url) URL.revokeObjectURL(url);
+  cur = s; updatePlaylistSummary(); if (url) URL.revokeObjectURL(url);
   url = URL.createObjectURL(s.blob); au.src = url;
   au.onloadedmetadata = () => { if (pos) au.currentTime = pos; };
   if (auto) { initAudio(); au.play().catch(() => {}); }
@@ -475,6 +548,32 @@ if ('mediaSession' in navigator) {
   const m = navigator.mediaSession;
   m.setActionHandler('play', toggle); m.setActionHandler('pause', toggle);
   m.setActionHandler('nexttrack', () => next(false)); m.setActionHandler('previoustrack', prev);
+}
+
+// Tema: mantém o seletor HSL do projeto anterior e aplica a cor em toda a interface.
+const hueControl = $('#hue');
+if (hueControl) {
+  hueControl.value = localStorage.getItem('auroraHue') || '195';
+  document.documentElement.style.setProperty('--h', hueControl.value);
+  hueControl.addEventListener('input', e => {
+    document.documentElement.style.setProperty('--h', e.target.value);
+    try { localStorage.setItem('auroraHue', e.target.value); } catch (_) {}
+  });
+}
+$('#hueReset')?.addEventListener('click', () => {
+  if (!hueControl) return;
+  hueControl.value = '195'; document.documentElement.style.setProperty('--h','195');
+  try { localStorage.setItem('auroraHue','195'); } catch (_) {}
+});
+$('#plAll')?.addEventListener('click',()=>show('lib'));
+$('#plFav')?.addEventListener('click',()=>{show('lib');$('#tFav').click();});
+$('#plRecent')?.addEventListener('click',()=>show('lib'));
+$('#plQueue')?.addEventListener('click',()=>show('lib'));
+function updatePlaylistSummary(){
+ const a=$('#plCount'),b=$('#plFavCount'),n=$('#plNow');
+ if(a)a.textContent=String(songs.length);
+ if(b)b.textContent=String(favs.size);
+ if(n)n.textContent=cur?cur.title+' — '+cur.artist:'Nenhuma música selecionada';
 }
 
 /* ---------- fundo ---------- */
