@@ -141,6 +141,26 @@ header h1{font-size:clamp(19px,5vw,24px);letter-spacing:1.4px;text-shadow:0 0 8p
 .hero-about .headphones{font-size:76px;margin:15px}
 @media(max-height:700px){.art{max-height:30vh}.mb.lg{width:82px;height:82px}.mb.sm{width:58px;height:58px}.ctl{margin:7px 0}.eqm{min-height:230px}.trk{height:155px}}
 
+
+/* Controles Aurora: metal escovado, aro neon e perfil compacto */
+.ctl{gap:clamp(5px,2vw,12px);margin:8px 0 10px;align-items:center}
+.mb{position:relative;isolation:isolate;border:2px solid #168fe0;border-radius:50%;padding:3px;
+ background:radial-gradient(circle at 35% 25%,#17385b 0%,#07162d 54%,#020916 100%);
+ box-shadow:0 0 0 2px rgba(2,8,20,.95),0 0 8px #00bfff,0 0 18px rgba(0,174,255,.45),inset 0 0 8px rgba(0,195,255,.28);
+ transition:box-shadow .16s ease,border-color .16s ease,transform .12s ease}
+.mb span{width:100%;height:100%;border:2px solid rgba(210,239,255,.8);
+ background:repeating-conic-gradient(from 0deg,#697b90 0deg,#dbe6f0 8deg,#8799ad 15deg,#263b54 22deg,#aebdce 30deg);
+ box-shadow:inset 0 0 0 3px #152a43,inset 0 0 12px rgba(0,0,0,.75),0 0 5px rgba(100,210,255,.45);
+ transition:background .16s ease,box-shadow .16s ease,border-color .16s ease}
+.mb svg{width:44%;fill:#071a2e;filter:drop-shadow(0 0 1px #fff)}
+.mb.sm{width:clamp(54px,15vw,62px);height:clamp(54px,15vw,62px)}
+.mb.lg{width:clamp(82px,23vw,92px);height:clamp(82px,23vw,92px)}
+.mb:active{transform:scale(.96);border-color:#8cecff;box-shadow:0 0 0 2px #06172b,0 0 12px #00cfff,0 0 25px #00aaff}
+.mb:active span,.mb.playing span{border-color:#baf7ff;background:radial-gradient(circle at 50% 45%,#eaffff 0%,#8beaff 24%,#3aa9dc 48%,#536f8e 72%,#152b45 100%);box-shadow:inset 0 0 9px #fff,inset 0 0 22px #00cfff,0 0 12px #00d9ff,0 0 24px rgba(0,190,255,.8)}
+.mb.playing{border-color:#7deaff;box-shadow:0 0 0 2px #06172b,0 0 12px #00cfff,0 0 26px rgba(0,174,255,.75),inset 0 0 10px rgba(0,215,255,.4)}
+.mb:focus-visible{outline:2px solid #a7f3ff;outline-offset:4px}
+@media(max-height:700px){.mb.sm{width:52px;height:52px}.mb.lg{width:78px;height:78px}.ctl{margin:5px 0 7px}}
+
 </style>
 </head>
 <body>
@@ -527,7 +547,7 @@ function restoreLast() {
   if (s) { restored = true; queue = songs; play(s, l.pos || 0, false); }
 }
 au.onended = () => next(true);
-au.onplay = au.onpause = () => { $('#bPlay span').innerHTML = au.paused ? IC.play : IC.pause; $('#mPlay').textContent = au.paused ? '▶' : '⏸'; };
+au.onplay = au.onpause = () => { $('#bPlay span').innerHTML = au.paused ? IC.play : IC.pause; $('#bPlay').classList.toggle('playing', !au.paused); $('#mPlay').textContent = au.paused ? '▶' : '⏸'; };
 $('#bPlay span').innerHTML = IC.play;
 let lastSave = 0;
 const fmt = t => { t = t || 0; return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
